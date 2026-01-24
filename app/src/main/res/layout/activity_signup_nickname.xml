@@ -1,65 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="30dp"
-    android:background="#FFFFFF">
+    android:background="#FFF8EF">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="50dp"
-        android:text="saveit"
-        android:textColor="#000000"
-        android:textSize="53sp"
-        android:textStyle="bold"
-        android:fontFamily="sans-serif-black"
-        android:letterSpacing="-0.04" />
+    <!-- 마스코트 -->
+    <ImageView
+        android:layout_width="903dp"
+        android:layout_height="903dp"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginLeft="30dp"
+        android:layout_marginBottom="-425dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/img_mascot" />
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="40dp"
-        android:text="닉네임을\n입력해주세요."
-        android:textColor="#000000"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:orientation="vertical"
+        android:paddingHorizontal="30dp" >
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="공백 없이 2자 이상 12자 이하로 입력해주세요."
-        android:textColor="#888888"
-        android:textSize="12sp" />
+        <!-- saveit 로고 -->
+        <ImageView
+            android:id="@+id/imgLogo"
+            android:layout_width="154dp"
+            android:layout_height="28dp"
+            android:layout_gravity="left"
+            android:layout_marginTop="60dp"
+            android:layout_marginLeft="-25dp"
+            android:src="@drawable/saveit_logo" />
 
-    <EditText
-        android:id="@+id/edtNickname"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
-        android:hint="닉네임 입력"
-        android:padding="15dp"
-        android:backgroundTint="#FF9800" />
+        <!-- 텍스트 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="닉네임을\n입력해주세요."
+            android:fontFamily="@font/inter_semibold"
+            android:textColor="#010000"
+            android:textSize="26sp"
+            android:lineSpacingExtra="4dp" />
 
-    <Button
-        android:id="@+id/btnNext"
-        android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:layout_marginTop="30dp"
-        android:text="다음"
-        android:backgroundTint="#FF9800"
-        android:textColor="#FFFFFF" />
+        <!-- 닉네임 -->
+        <EditText
+            android:id="@+id/edtNickname"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="15dp"
+            android:background="@drawable/bg_input_box"
+            android:hint="공백 없이 2자 이상 12자 이하로 입력해주세요."
+            android:textColorHint="#737373"
+            android:paddingHorizontal="14dp"
+            android:fontFamily="@font/inter_medium"
+            android:textSize="12sp"
+            android:inputType="text"/>
 
+        <!-- '다음' 버튼 -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnNext"
+            android:layout_width="match_parent"
+            android:layout_height="35dp"
+            android:layout_marginTop="32dp"
+            android:fontFamily="@font/inter_medium"
+            android:text="다음"
+            android:textSize="12sp"
+            android:textColor="#FFFFFF"
+            android:stateListAnimator="@null"
+            android:background="@drawable/bg_orange_button" />
+
+    </LinearLayout>
     <View
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
-
-    <ImageView
-        android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:src="@drawable/img_mascot" />
-</LinearLayout>
+</RelativeLayout>
