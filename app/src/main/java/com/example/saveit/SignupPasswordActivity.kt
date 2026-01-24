@@ -42,6 +42,10 @@ class SignupPasswordActivity : AppCompatActivity() {
                 // 닉네임과 비밀번호를 각각 테이블 컬럼에 맞게 삽입
                 sqliteDB.execSQL("INSERT INTO t_user VALUES ('$nickname', '$password');")
 
+                // 해당 사용자의 초기 설정 데이터 생성 (INSERT)
+                // user_id, 알림여부(0), 온보딩완료여부(0)
+                sqliteDB.execSQL("INSERT INTO t_user_setting VALUES ('$nickname', 0, 0);")
+
                 // DB 사용 후 닫기
                 sqliteDB.close()
 
