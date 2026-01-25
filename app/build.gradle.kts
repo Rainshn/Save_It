@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+//    추가
+    id("kotlin-parcelize")
 }
 
 android {
@@ -36,6 +38,11 @@ android {
 }
 
 dependencies {
+
+//    추가
+    implementation("com.google.android.material:material:1.12.0")
+    implementation("androidx.constraintlayout:constraintlayout:2.2.0")
+    implementation("androidx.core:core-ktx:1.13.1")
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
