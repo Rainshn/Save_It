@@ -72,14 +72,16 @@
                 android:orientation="vertical"
                 android:padding="14dp">
 
-                <com.google.android.material.textfield.TextInputEditText
+                <!-- ✅ 서비스명: 추천 드롭다운 -->
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/etService"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="서비스명 (예: Netflix)"
                     android:background="@android:color/transparent"
                     android:padding="10dp"
-                    android:inputType="text" />
+                    android:inputType="text"
+                    android:completionThreshold="1" />
 
                 <View
                     android:layout_width="match_parent"
@@ -98,14 +100,16 @@
                     android:layout_width="match_parent"
                     android:layout_height="10dp" />
 
-                <com.google.android.material.textfield.TextInputEditText
+                <!-- ✅ 플랜: 서비스 선택 후 추천 드롭다운 -->
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/etPlan"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="플랜 (예: 프리미엄)"
                     android:background="@android:color/transparent"
                     android:padding="10dp"
-                    android:inputType="text" />
+                    android:inputType="text"
+                    android:completionThreshold="1" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
