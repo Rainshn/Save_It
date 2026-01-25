@@ -18,19 +18,20 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"/>
 
-    <!-- 로고/타이틀 -->
-    <TextView
-        android:id="@+id/tvLogo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="saveit"
-        android:textStyle="bold"
-        android:textSize="28sp"
-        android:textColor="#111111"
+    <!-- ✅ 로고: 이미지로 넣기 (saveit_logo.png) -->
+    <ImageView
+        android:id="@+id/ivLogo"
+        android:layout_width="120dp"
+        android:layout_height="36dp"
+        android:src="@drawable/saveit_logo"
+        android:contentDescription="saveit logo"
+        android:scaleType="fitStart"
         android:paddingStart="16dp"
+        android:layout_marginTop="4dp"
         app:layout_constraintTop_toBottomOf="@id/tvBack"
         app:layout_constraintStart_toStartOf="parent"/>
 
+    <!-- 제목 -->
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="wrap_content"
@@ -40,10 +41,11 @@
         android:textSize="22sp"
         android:textColor="#111111"
         android:paddingStart="16dp"
-        android:layout_marginTop="4dp"
-        app:layout_constraintTop_toBottomOf="@id/tvLogo"
+        android:layout_marginTop="10dp"
+        app:layout_constraintTop_toBottomOf="@id/ivLogo"
         app:layout_constraintStart_toStartOf="parent"/>
 
+    <!-- 서브 -->
     <TextView
         android:id="@+id/tvSubtitle"
         android:layout_width="wrap_content"
@@ -56,7 +58,7 @@
         app:layout_constraintTop_toBottomOf="@id/tvTitle"
         app:layout_constraintStart_toStartOf="parent"/>
 
-    <!-- 스크롤 영역 -->
+    <!-- 스크롤 -->
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll"
         android:layout_width="0dp"
@@ -83,7 +85,7 @@
                 android:textSize="16sp"
                 android:layout_marginBottom="10dp"/>
 
-            <!-- (간단 버전) 서비스명/카테고리 입력: 나중에 칩 UI로 바꿔도 됨 -->
+            <!-- 구독 항목 카드(임시 입력) -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -136,7 +138,9 @@
                 android:layout_marginTop="18dp"
                 android:layout_marginBottom="10dp"/>
 
+            <!-- 결제 정보 카드 -->
             <androidx.cardview.widget.CardView
+                android:id="@+id/cardPayInfo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="16dp"
@@ -148,51 +152,91 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="18dp">
 
                     <TextView
+                        android:id="@+id/tvPayInfoLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="결제 금액"
-                        android:textColor="#888888"
-                        android:textSize="12sp"/>
+                        android:text="결제 정보"
+                        android:textColor="#B0B0B0"
+                        android:textSize="12sp"
+                        android:layout_marginBottom="12dp"/>
 
-                    <EditText
-                        android:id="@+id/etPrice"
+                    <!-- 결제 금액 row -->
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="예: 17000"
-                        android:inputType="number"
-                        android:background="@android:color/transparent"
-                        android:textColor="#FF8A00"
-                        android:textStyle="bold"
-                        android:textSize="22sp"
-                        android:layout_marginTop="6dp"/>
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="결제 금액"
+                            android:textColor="#7A7A7A"
+                            android:textSize="14sp"/>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:gravity="end">
+
+                            <EditText
+                                android:id="@+id/etPrice"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:inputType="number"
+                                android:background="@android:color/transparent"
+                                android:textColor="#FF8A00"
+                                android:textStyle="bold"
+                                android:textSize="22sp"
+                                android:gravity="end"/>
+
+                            <TextView
+                                android:id="@+id/tvCycle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="월간"
+                                android:textColor="#B0B0B0"
+                                android:textSize="12sp"
+                                android:layout_marginTop="2dp"/>
+                        </LinearLayout>
+                    </LinearLayout>
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:layout_marginTop="12dp"
-                        android:layout_marginBottom="12dp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="14dp"
                         android:background="#EEEEEE"/>
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="결제일"
-                        android:textColor="#888888"
-                        android:textSize="12sp"/>
-
-                    <!-- 달력 클릭 -->
-                    <TextView
-                        android:id="@+id/tvBillingDate"
+                    <!-- 결제일 row -->
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="날짜 선택하기"
-                        android:textColor="#111111"
-                        android:textSize="16sp"
-                        android:paddingTop="10dp"
-                        android:paddingBottom="6dp"/>
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="결제일"
+                            android:textColor="#7A7A7A"
+                            android:textSize="14sp"/>
+
+                        <TextView
+                            android:id="@+id/tvBillingDate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="날짜 선택"
+                            android:textColor="#111111"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:padding="2dp"/>
+                    </LinearLayout>
+
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
@@ -207,7 +251,9 @@
                 android:layout_marginTop="18dp"
                 android:layout_marginBottom="10dp"/>
 
+            <!-- 구독 메모 카드 -->
             <androidx.cardview.widget.CardView
+                android:id="@+id/cardMemo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="16dp"
@@ -221,20 +267,19 @@
                     android:layout_height="140dp"
                     android:hint="솔로지옥 보기"
                     android:gravity="top"
-                    android:padding="16dp"
+                    android:padding="18dp"
                     android:background="@android:color/transparent"
                     android:textColor="#111111"
                     android:textSize="16sp"/>
             </androidx.cardview.widget.CardView>
 
-            <!-- 스크롤 마지막 여백 -->
             <View
                 android:layout_width="match_parent"
                 android:layout_height="90dp"/>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- 하단 이미지 버튼 (클릭 가능) -->
+    <!-- 하단: 이미지 버튼 (너가 만든 이미지) -->
     <ImageButton
         android:id="@+id/btnRegister"
         android:layout_width="0dp"

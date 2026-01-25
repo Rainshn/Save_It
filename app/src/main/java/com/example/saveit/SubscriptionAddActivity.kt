@@ -12,6 +12,8 @@ import java.util.Calendar
 
 class SubscriptionAddActivity : AppCompatActivity() {
 
+    private lateinit var repo: SubscriptionRepository
+
     private var selectedBillingDay: Int? = null
     private var selectedStartDateText: String? = null // yyyy-MM-dd (옵션)
 
@@ -26,6 +28,17 @@ class SubscriptionAddActivity : AppCompatActivity() {
         val tvBillingDate = findViewById<TextView>(R.id.tvBillingDate)
         val etMemo = findViewById<EditText>(R.id.etMemo)
         val btnRegister = findViewById<ImageButton>(R.id.btnRegister)
+
+        etServiceName.setOnFocusChangeListener { _, hasFocus ->
+            if (!hasFocus) {
+                val name = etServiceName.text.toString().trim()
+                if (name.isNotEmpty()) {
+                    val p = repo.getStandalonePriceByServiceName(name)
+                    if (p != null) etPrice.setText(p.toString())
+                    else Toast.makeText(this, "DB에 없는 서비스예요. 가격을 직접 입력해 주세요.", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
 
         tvBack.setOnClickListener { finish() }
 
@@ -99,4 +112,8 @@ class SubscriptionAddActivity : AppCompatActivity() {
     private fun toast(msg: String) {
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
     }
+
+
+
+
 }

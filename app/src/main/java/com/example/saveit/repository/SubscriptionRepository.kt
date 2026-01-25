@@ -246,4 +246,25 @@ class SubscriptionRepository(private val context: Context) {
         }
         return target.timeInMillis
     }
+
+    fun getStandalonePriceByServiceName(serviceName: String): Int? {
+        val db = dbHelper.readableDatabase
+        var price: Int? = null
+
+        val cursor = db.rawQuery(
+            "SELECT standalone_price FROM t_subscription WHERE service_name = ? LIMIT 1",
+            arrayOf(serviceName.trim())
+        )
+
+        cursor.use {
+            if (it.moveToFirst()) {
+                price = it.getInt(it.getColumnIndexOrThrow("standalone_price"))
+            }
+        }
+
+        return price
+    }
+
+
+
 }

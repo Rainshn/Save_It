@@ -52,6 +52,14 @@ class DBHelper_User(context: Context) : SQLiteOpenHelper(context, "saveitDB", nu
                 "launch_count INTEGER NOT NULL DEFAULT 0, " +
                 "PRIMARY KEY (user_id, package_name, date)" +
                 ")")
+
+
+        db.execSQL(
+            "INSERT INTO t_subscription (category, service_name, plan_name, standalone_price, bundle_type, bundle_name, bundle_price, note, source_url) " +
+                    "VALUES ('OTT','Netflix','Premium',17000,NULL,NULL,NULL,NULL,NULL)"
+        )
+
+
     }
 
     override fun onUpgrade(db: SQLiteDatabase?, oldVersion: Int, newVersion: Int) {
