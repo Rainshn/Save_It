@@ -1,9 +1,37 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+
     <style name="Base.Theme.SaveIt" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+        <!-- 앱 배경(아이보리) -->
+        <item name="android:colorBackground">@color/bg_ivory</item>
+        <item name="colorSurface">@color/bg_ivory</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+
+        <!-- 브랜드 컬러(오렌지) -->
+        <item name="colorPrimary">@color/brand_orange</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <!-- 보조 컬러 -->
+        <item name="colorSecondary">@color/orange</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <!-- 라인/아웃라인 -->
+        <item name="colorOutline">@color/stroke_light</item>
+
+        <!-- 상태바도 아이보리로 -->
+        <item name="android:statusBarColor">@color/bg_ivory</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+        <!-- 컨테이너(카드/입력영역/톤) : 카드 안을 흰색으로 고정 -->
+        <item name="colorSurfaceContainer">@color/white</item>
+        <item name="colorSurfaceContainerHigh">@color/white</item>
+        <item name="colorSurfaceContainerHighest">@color/white</item>
+
+        <!-- (추가 안전장치) 변형 표면도 흰색 -->
+        <item name="colorSurfaceVariant">@color/white</item>
+
     </style>
 
-    <style name="Theme.SaveIt" parent="Base.Theme.SaveIt" />
+    <!-- 네가 테마 이름 바꿨으면 그 이름 유지 -->
+    <style name="Theme.SaveItApp" parent="Base.Theme.SaveIt" />
 </resources>
