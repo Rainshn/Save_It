@@ -91,7 +91,7 @@
                     android:id="@+id/etCategory"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="카테고리 (예: Ott)"
+                    android:hint="카테고리 (예: OTT)"
                     android:background="@android:color/transparent"
                     android:padding="10dp"
                     android:inputType="text" />
@@ -165,12 +165,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="10dp" />
 
-                <!-- ✅ 결제일(자동) 표시 -->
+                <!-- ✅ 결제일(자동) 표시 (TextView) -->
                 <TextView
-                    android:id="@+id/tvAutoBillingDate"
+                    android:id="@+id/etBillingDay"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="결제일(자동): 시작일을 선택하면 계산됩니다."
+                    android:text="결제일(자동): 매월 1일 (다음 결제일: -)"
                     android:textColor="@android:color/black"
                     android:alpha="0.7"
                     android:padding="4dp" />
