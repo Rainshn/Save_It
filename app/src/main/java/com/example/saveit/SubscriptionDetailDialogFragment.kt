@@ -334,14 +334,127 @@ class SubscriptionDetailDialogFragment : BottomSheetDialogFragment() {
         val s = serviceName.lowercase(Locale.getDefault())
 
         return when {
-            s.contains("netflix") || s.contains("넷플") -> "com.netflix.mediaclient"
-            s.contains("disney") || s.contains("디즈니") -> "com.disney.disneyplus"
-            s.contains("youtube") || s.contains("유튜브") -> "com.google.android.youtube"
-            s.contains("spotify") || s.contains("스포티파이") -> "com.spotify.music"
-            s.contains("melon") || s.contains("멜론") -> "com.iloen.melon"
-            s.contains("tving") || s.contains("티빙") -> "net.cj.cjhv.tv"
-            s.contains("wavve") || s.contains("웨이브") -> "kr.co.wavve"
-            s.contains("coupang") || s.contains("쿠팡") -> "com.coupang.mobile"
+            s.contains("netflix") || s.contains("넷플릭스") ->
+                "com.netflix.mediaclient"
+
+            s.contains("disney") || s.contains("디즈니") ->
+                "com.disney.disneyplus"
+
+            s.contains("tving") || s.contains("티빙") ->
+                "net.cj.cjhv.gs.tving"
+
+            s.contains("wavve") || s.contains("웨이브") ->
+                "kr.co.captv.pooqV2"
+
+            s.contains("watcha") || s.contains("왓챠") ->
+                "com.frograms.wplay"
+
+            s.contains("laftel") || s.contains("라프텔") ->
+                "laftel.net.laftel" // (글로벌 버전이 따로 있으면 net.laftel.global 도 존재)
+
+            // Apple TV는 기기/스토어 리스팅에 따라 2개가 보이기도 해서 필요하면 둘 다 체크
+            s.contains("apple tv") || s.contains("애플tv") || s.contains("애플 tv") || s.contains("애플티비") ->
+                "com.apple.atve.androidtv.appletv" // 또는 com.apple.atve.sony.appletv
+
+            s.contains("coupang play") || s.contains("쿠팡플레이") ->
+                "com.coupang.mobile.play"
+
+            // MUSIC
+            s.contains("youtube music") || s.contains("유튜브뮤직") || s.contains("유튜브 뮤직") ->
+                "com.google.android.apps.youtube.music"
+
+            s.contains("youtube") || s.contains("유튜브") ->
+                "com.google.android.youtube"
+
+            s.contains("spotify") || s.contains("스포티파이") ->
+                "com.spotify.music"
+
+            s.contains("apple music") || s.contains("애플뮤직") ->
+                "com.apple.android.music"
+
+            s.contains("melon") || s.contains("멜론") ->
+                "com.iloen.melon"
+
+            s.contains("flo") || s.contains("플로") ->
+                "skplanet.musicmate"
+
+            s.contains("genie") || s.contains("지니") ->
+                "com.ktmusic.geniemusic"
+
+            s.contains("bugs") || s.contains("벅스") ->
+                "com.neowiz.android.bugs"
+
+            // LIFE
+            s.contains("snow") || s.contains("스노우") ->
+                "com.campmobile.snow"
+
+            s.contains("배달의민족") || s.contains("배달의 민족") || s.contains("배민") ->
+                "com.sampleapp"
+
+            // 카카오 이모티콘 플러스/톡클라우드도 보통 '카카오톡' 앱 안에서 쓰는 서비스라 카톡으로 매핑
+            s.contains("kakao") || s.contains("카카오") || s.contains("톡클라우드") || s.contains("이모티콘") ->
+                "com.kakao.talk"
+
+            // SHOPPING
+            // (쿠팡플레이보다 아래에 있어야 함: "coupang play" 먼저 잡히게)
+            s.contains("coupang") || s.contains("쿠팡") || s.contains("와우") ->
+                "com.coupang.mobile"
+
+            s.contains("naver") || s.contains("네이버") ->
+                "com.nhn.android.search"
+
+            s.contains("마켓컬리") || s.contains("컬리") || s.contains("kurly") ->
+                "com.dbs.kurly.m2"
+
+            // PRODUCTIVITY
+            s.contains("notion") || s.contains("노션") ->
+                "notion.id"
+
+            // Google Workspace는 '하나의 앱'이라기보다 Gmail/Drive/Meet 등 묶음이라,
+            // 여기선 대표로 Drive(구글 드라이브)로 매핑 (원하면 후보 리스트 방식으로 바꿔줄게)
+            s.contains("google workspace") || s.contains("구글 워크스페이스") || s.contains("workspace") ->
+                "com.google.android.apps.docs"
+
+            s.contains("microsoft 365") || s.contains("office 365") || s.contains("ms 365") ->
+                "com.microsoft.office.officehubrow"
+
+            s.contains("chatgpt") ->
+                "com.openai.chatgpt"
+
+            s.contains("figma") ->
+                "com.figma.mirror"
+
+            // GAME
+            // Game Pass는 전용앱이 사라지거나 지역에 따라 달라서, 현재는 Xbox 앱으로 매핑하는 편이 안전함
+            s.contains("xbox") || s.contains("game pass") || s.contains("게임패스") ->
+                "com.microsoft.xboxone.smartglass"
+
+            s.contains("playstation") || s.contains("ps plus") || s.contains("플레이스테이션") || s.contains("플스") ->
+                "com.scee.psxandroid"
+
+            // EDUCATION
+            s.contains("duolingo") || s.contains("듀오링고") ->
+                "com.duolingo"
+
+            s.contains("말해보카") ->
+                "kr.epopsoft.word"
+
+            s.contains("qanda") || s.contains("콴다") ->
+                "com.mathpresso.qanda"
+
+            s.contains("밀리") || s.contains("millie") ->
+                "kr.co.millie.millieshelf"
+
+            s.contains("리디") || s.contains("ridi") ->
+                "com.initialcoms.ridi"
+
+            s.contains("speak") || s.contains("스픽") ->
+                "com.selabs.speak"
+
+            // iCloud+는 안드로이드 공식 앱이 없어서 null 처리
+            s.contains("icloud") || s.contains("아이클라우드") ->
+                null
+
             else -> null
         }
     }

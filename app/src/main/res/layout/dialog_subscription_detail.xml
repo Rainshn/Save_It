@@ -5,7 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="18dp">
+    android:padding="18dp"
+    android:background="@color/white">
 
     <!-- 상단: 닫기 -->
     <TextView
@@ -29,13 +30,15 @@
         android:layout_marginTop="6dp"
         android:layout_marginBottom="10dp" />
 
-    <!-- 카드 -->
+    <!-- 카드 1) 서비스 -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:backgroundTint="@color/white"
         app:cardCornerRadius="16dp"
         app:cardElevation="0dp"
+        app:cardBackgroundColor="@color/white"
+        app:strokeColor="#E0E0E0"
+        app:strokeWidth="1dp"
         android:layout_marginBottom="14dp">
 
         <LinearLayout
@@ -44,7 +47,16 @@
             android:orientation="vertical"
             android:padding="14dp">
 
-            <!-- 서비스 -->
+            <TextView
+                android:id="@+id/tvServiceHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="서비스"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:layout_marginBottom="8dp" />
+
+            <!-- 서비스명 -->
             <TextView
                 android:id="@+id/tvServiceName"
                 android:layout_width="match_parent"
@@ -71,7 +83,36 @@
                 android:textColor="@color/text_tertiary"
                 android:layout_marginTop="2dp" />
 
-            <!-- 가격 -->
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- 카드 2) 결제 -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:cardBackgroundColor="@color/white"
+        app:strokeColor="#E0E0E0"
+        app:strokeWidth="1dp"
+        android:layout_marginBottom="14dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:id="@+id/tvPayHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="결제"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:layout_marginBottom="8dp" />
+
+            <!-- 금액 -->
             <TextView
                 android:id="@+id/tvPrice"
                 android:layout_width="match_parent"
@@ -79,10 +120,18 @@
                 android:text="17,000원"
                 android:textStyle="bold"
                 android:textSize="15sp"
-                android:textColor="@color/text_primary"
-                android:layout_marginTop="10dp" />
+                android:textColor="@color/text_primary" />
 
-            <!-- 다음 결제일 + D-day -->
+            <!-- 결제일 -->
+            <TextView
+                android:id="@+id/tvPayDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="결제일: 매월 27일"
+                android:textColor="@color/text_tertiary"
+                android:layout_marginTop="8dp" />
+
+            <!-- 다음 결제일 -->
             <TextView
                 android:id="@+id/tvNextPayDate"
                 android:layout_width="match_parent"
@@ -91,6 +140,7 @@
                 android:textColor="@color/text_tertiary"
                 android:layout_marginTop="6dp" />
 
+            <!-- D-day -->
             <TextView
                 android:id="@+id/tvDday"
                 android:layout_width="match_parent"
@@ -103,13 +153,15 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- 메모 -->
+    <!-- 카드 3) 구독 상태 -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:backgroundTint="@color/white"
         app:cardCornerRadius="16dp"
         app:cardElevation="0dp"
+        app:cardBackgroundColor="@color/white"
+        app:strokeColor="#E0E0E0"
+        app:strokeWidth="1dp"
         android:layout_marginBottom="14dp">
 
         <LinearLayout
@@ -119,48 +171,12 @@
             android:padding="14dp">
 
             <TextView
-                android:id="@+id/tvMemo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="메모"
-                android:textStyle="bold"
-                android:textColor="@color/text_primary"
-                android:layout_marginBottom="8dp" />
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etMemo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="메모 입력"
-                android:enabled="false"
-                android:background="@android:color/transparent"
-                android:padding="12dp"
-                android:minLines="2"
-                android:inputType="textMultiLine" />
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-    <!-- 상태 -->
-    <com.google.android.material.card.MaterialCardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:backgroundTint="@color/white"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="0dp"
-        android:layout_marginBottom="14dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="14dp">
-
-            <TextView
+                android:id="@+id/tvStatusHeader"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="구독 상태"
                 android:textStyle="bold"
-                android:textColor="#111"
+                android:textColor="@color/text_primary"
                 android:layout_marginBottom="8dp" />
 
             <LinearLayout
@@ -209,6 +225,45 @@
                 android:textColor="@color/text_tertiary"
                 android:layout_marginTop="10dp" />
 
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- 카드 4) 메모 -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:cardBackgroundColor="@color/white"
+        app:strokeColor="#E0E0E0"
+        app:strokeWidth="1dp"
+        android:layout_marginBottom="14dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:id="@+id/tvMemo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="메모"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:layout_marginBottom="8dp" />
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etMemo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="메모 입력"
+                android:enabled="false"
+                android:background="@android:color/transparent"
+                android:padding="12dp"
+                android:minLines="2"
+                android:inputType="textMultiLine" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
