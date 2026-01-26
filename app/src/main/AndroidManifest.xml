@@ -2,14 +2,18 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.example.saveit">
 
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
     <application
         android:allowBackup="true"
         android:supportsRtl="true"
         android:theme="@style/Theme.SaveItApp">
 
-        <!-- ✅ 런처 액티비티: intent-filter가 있으므로 exported 반드시 필요 -->
+        <!-- ✅ 런처 액티비티 -->
         <activity
-            android:name=".MainActivity"
+            android:name=".SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -17,22 +21,31 @@
             </intent-filter>
         </activity>
 
-        <!-- ✅ 내부 화면(앱 내부에서만 이동): exported=false 권장 -->
+        <!-- ✅ 로그인/온보딩/메인 -->
+        <activity
+            android:name=".OnboardingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SignupPasswordActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SignupNicknameActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+
+        <!-- ✅ 구독 화면 -->
         <activity
             android:name=".SubscriptionAddActivity"
             android:exported="false" />
-
-
         <activity
             android:name=".SubscriptionDetailActivity"
             android:exported="false" />
 
-        <!-- 만약 LoginActivity, SplashActivity 등 다른 Activity가 있으면 동일하게 추가 -->
-        <!--
-        <activity android:name=".LoginActivity" android:exported="false" />
-        -->
-
-
-</application>
+    </application>
 
 </manifest>
