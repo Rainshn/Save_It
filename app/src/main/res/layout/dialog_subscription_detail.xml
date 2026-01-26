@@ -3,302 +3,332 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="18dp"
     android:background="@color/white">
 
-    <!-- 상단: 닫기 -->
-    <TextView
-        android:id="@+id/tvBack"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="← 닫기"
-        android:textSize="14sp"
-        android:textColor="@color/brand_orange"
-        android:padding="6dp" />
-
-    <!-- 제목 -->
-    <TextView
-        android:id="@+id/tvTitle"
+    <!-- ✅ 스크롤 영역 (위 컨텐츠) -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="구독 상세"
-        android:textStyle="bold"
-        android:textSize="18sp"
-        android:textColor="@color/text_primary"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="10dp" />
-
-    <!-- 카드 1) 서비스 -->
-    <com.google.android.material.card.MaterialCardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="0dp"
-        app:cardBackgroundColor="@color/white"
-        app:strokeColor="#E0E0E0"
-        app:strokeWidth="1dp"
-        android:layout_marginBottom="14dp">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:padding="18dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="14dp">
+            android:orientation="vertical">
 
+            <!-- 상단: 닫기 -->
             <TextView
-                android:id="@+id/tvServiceHeader"
-                android:layout_width="match_parent"
+                android:id="@+id/tvBack"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="서비스"
-                android:textStyle="bold"
-                android:textColor="@color/text_primary"
-                android:layout_marginBottom="8dp" />
-
-            <!-- 서비스명 -->
-            <TextView
-                android:id="@+id/tvServiceName"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Netflix"
-                android:textStyle="bold"
-                android:textSize="16sp"
-                android:textColor="@color/text_primary" />
-
-            <!-- 카테고리/플랜 -->
-            <TextView
-                android:id="@+id/tvCategory"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="OTT"
-                android:textColor="@color/text_tertiary"
-                android:layout_marginTop="4dp" />
-
-            <TextView
-                android:id="@+id/tvPlan"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="프리미엄"
-                android:textColor="@color/text_tertiary"
-                android:layout_marginTop="2dp" />
-
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-    <!-- 카드 2) 결제 -->
-    <com.google.android.material.card.MaterialCardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="0dp"
-        app:cardBackgroundColor="@color/white"
-        app:strokeColor="#E0E0E0"
-        app:strokeWidth="1dp"
-        android:layout_marginBottom="14dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="14dp">
-
-            <TextView
-                android:id="@+id/tvPayHeader"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="결제"
-                android:textStyle="bold"
-                android:textColor="@color/text_primary"
-                android:layout_marginBottom="8dp" />
-
-            <!-- 금액 -->
-            <TextView
-                android:id="@+id/tvPrice"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="17,000원"
-                android:textStyle="bold"
-                android:textSize="15sp"
-                android:textColor="@color/text_primary" />
-
-            <!-- 결제일 -->
-            <TextView
-                android:id="@+id/tvPayDate"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="결제일: 매월 27일"
-                android:textColor="@color/text_tertiary"
-                android:layout_marginTop="8dp" />
-
-            <!-- 다음 결제일 -->
-            <TextView
-                android:id="@+id/tvNextPayDate"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="다음 결제일: 2026-01-27"
-                android:textColor="@color/text_tertiary"
-                android:layout_marginTop="6dp" />
-
-            <!-- D-day -->
-            <TextView
-                android:id="@+id/tvDday"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="D-3"
-                android:textStyle="bold"
+                android:text="← 닫기"
+                android:textSize="14sp"
                 android:textColor="@color/brand_orange"
-                android:layout_marginTop="2dp" />
+                android:padding="6dp" />
 
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-    <!-- 카드 3) 구독 상태 -->
-    <com.google.android.material.card.MaterialCardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="0dp"
-        app:cardBackgroundColor="@color/white"
-        app:strokeColor="#E0E0E0"
-        app:strokeWidth="1dp"
-        android:layout_marginBottom="14dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="14dp">
-
+            <!-- 제목 -->
             <TextView
-                android:id="@+id/tvStatusHeader"
+                android:id="@+id/tvTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="구독 상태"
+                android:text="구독 상세"
                 android:textStyle="bold"
+                android:textSize="18sp"
                 android:textColor="@color/text_primary"
-                android:layout_marginBottom="8dp" />
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="10dp" />
 
-            <LinearLayout
+            <!-- 카드 1) 서비스 -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center"
-                android:weightSum="3">
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/white"
+                app:strokeColor="#E0E0E0"
+                app:strokeWidth="1dp"
+                android:layout_marginBottom="14dp">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnStatusActive"
-                    style="?attr/materialButtonOutlinedStyle"
-                    android:layout_width="0dp"
-                    android:layout_height="44dp"
-                    android:layout_weight="1"
-                    android:text="활성"
-                    app:cornerRadius="12dp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnStatusUnused"
-                    style="?attr/materialButtonOutlinedStyle"
-                    android:layout_width="0dp"
-                    android:layout_height="44dp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="8dp"
-                    android:text="미사용"
-                    app:cornerRadius="12dp" />
+                    <TextView
+                        android:id="@+id/tvServiceHeader"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="서비스"
+                        android:textStyle="bold"
+                        android:textColor="@color/text_primary"
+                        android:layout_marginBottom="8dp" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnStatusCancel"
-                    style="?attr/materialButtonOutlinedStyle"
-                    android:layout_width="0dp"
-                    android:layout_height="44dp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="8dp"
-                    android:text="해지추천"
-                    app:cornerRadius="12dp" />
-            </LinearLayout>
+                    <TextView
+                        android:id="@+id/tvServiceName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Netflix"
+                        android:textStyle="bold"
+                        android:textSize="16sp"
+                        android:textColor="@color/text_primary" />
 
-            <!-- ✅ 실제 결과 표시 -->
-            <TextView
-                android:id="@+id/tvUsageNote"
+                    <TextView
+                        android:id="@+id/tvCategory"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="OTT"
+                        android:textColor="@color/text_tertiary"
+                        android:layout_marginTop="4dp" />
+
+                    <TextView
+                        android:id="@+id/tvPlan"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="프리미엄"
+                        android:textColor="@color/text_tertiary"
+                        android:layout_marginTop="2dp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 카드 2) 결제 -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="사용 횟수 계산중..."
-                android:textColor="@color/text_tertiary"
-                android:layout_marginTop="10dp" />
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/white"
+                app:strokeColor="#E0E0E0"
+                app:strokeWidth="1dp"
+                android:layout_marginBottom="14dp">
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:id="@+id/tvPayHeader"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="결제"
+                        android:textStyle="bold"
+                        android:textColor="@color/text_primary"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:id="@+id/tvPrice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="17,000원"
+                        android:textStyle="bold"
+                        android:textSize="15sp"
+                        android:textColor="@color/text_primary" />
+
+                    <TextView
+                        android:id="@+id/tvPayDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="결제일: 매월 27일"
+                        android:textColor="@color/text_tertiary"
+                        android:layout_marginTop="8dp" />
+
+                    <TextView
+                        android:id="@+id/tvNextPayDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="다음 결제일: 2026-01-27"
+                        android:textColor="@color/text_tertiary"
+                        android:layout_marginTop="6dp" />
+
+                    <TextView
+                        android:id="@+id/tvDday"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="D-3"
+                        android:textStyle="bold"
+                        android:textColor="@color/brand_orange"
+                        android:layout_marginTop="2dp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 카드 3) 구독 상태 -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/white"
+                app:strokeColor="#E0E0E0"
+                app:strokeWidth="1dp"
+                android:layout_marginBottom="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:id="@+id/tvStatusHeader"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="구독 상태"
+                        android:textStyle="bold"
+                        android:textColor="@color/text_primary"
+                        android:layout_marginBottom="8dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:weightSum="3">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStatusActive"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:text="활성"
+                            app:cornerRadius="12dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStatusUnused"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            android:text="미사용"
+                            app:cornerRadius="12dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStatusCancel"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            android:text="해지추천"
+                            app:cornerRadius="12dp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvUsageNote"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="사용 횟수 계산중..."
+                        android:textColor="@color/text_tertiary"
+                        android:layout_marginTop="10dp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 카드 4) 메모 -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/white"
+                app:strokeColor="#E0E0E0"
+                app:strokeWidth="1dp"
+                android:layout_marginBottom="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:id="@+id/tvMemo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="메모"
+                        android:textStyle="bold"
+                        android:textColor="@color/text_primary"
+                        android:layout_marginBottom="8dp" />
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etMemo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="메모 입력"
+                        android:enabled="false"
+                        android:background="@android:color/transparent"
+                        android:padding="12dp"
+                        android:minLines="2"
+                        android:inputType="textMultiLine" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ✅ 스크롤 영역 끝 -->
         </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
 
-    <!-- 카드 4) 메모 -->
-    <com.google.android.material.card.MaterialCardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="0dp"
-        app:cardBackgroundColor="@color/white"
-        app:strokeColor="#E0E0E0"
-        app:strokeWidth="1dp"
-        android:layout_marginBottom="14dp">
+    </androidx.core.widget.NestedScrollView>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="14dp">
-
-            <TextView
-                android:id="@+id/tvMemo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="메모"
-                android:textStyle="bold"
-                android:textColor="@color/text_primary"
-                android:layout_marginBottom="8dp" />
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etMemo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="메모 입력"
-                android:enabled="false"
-                android:background="@android:color/transparent"
-                android:padding="12dp"
-                android:minLines="2"
-                android:inputType="textMultiLine" />
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-    <!-- 하단 버튼 -->
+    <!-- ✅ 하단 고정 버튼바 -->
     <LinearLayout
+        android:id="@+id/bottomBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:weightSum="3">
+        android:orientation="vertical"
+        android:background="@color/white">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnEdit"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:text="수정"
-            app:cornerRadius="14dp" />
+        <!-- 구분선 -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#E0E0E0" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnSave"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:text="저장"
-            app:cornerRadius="14dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="3"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="24dp">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnDelete"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:text="삭제"
-            app:cornerRadius="14dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEdit"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="수정"
+                app:cornerRadius="14dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSave"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="저장"
+                app:cornerRadius="14dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDelete"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="삭제"
+                app:cornerRadius="14dp" />
+        </LinearLayout>
     </LinearLayout>
 
 </LinearLayout>
