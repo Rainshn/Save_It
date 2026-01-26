@@ -1,5 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="bg_ivory">#FFFEFA</color>
+    <color name="orange">#FF7A00</color>
+    <color name="white">#FFFFFF</color>
+
+    <color name="text_primary">#121212</color>
+    <color name="text_secondary">#6B6B6B</color>
+    <color name="text_tertiary">#9A9A9A</color>
+
+    <color name="stroke_light">#E9E9E9</color>
+    <color name="hint_bg">#F6F6F6</color>
+
+    <!-- Brand -->
+    <color name="brand_orange">#FF8B0C</color>
+
+    <!-- Bottom Nav -->
+    <color name="nav_bg">#2B2B2B</color>
+    <color name="nav_active">#FF8B0C</color>
+    <color name="nav_inactive">#EDEDED</color>
+
+    <!-- 카테고리 칩(선택X) 테두리 -->
+    <color name="category_chip_stroke">#D8D2C9</color>
+
+    <!-- 서비스 칩(선택X) 테두리 -->
+    <color name="service_chip_stroke">#D8D2C9</color>
+
+    <!-- (선택) 칩 배경 기본 -->
+    <color name="chip_bg">#00000000</color>
+
 </resources>
+

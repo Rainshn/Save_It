@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 너가 쓰는 공통 색이 없으면 일단 시스템 색으로라도 빌드되게 구성 -->
+    <!-- 필요하면 @color/brand_orange, @color/text_secondary 등을 colors.xml에 추가해줘 -->
+
+    <style name="SegmentButton" parent="Widget.Material3.Button">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+
+        <item name="cornerRadius">16dp</item>
+
+        <item name="android:insetLeft">0dp</item>
+        <item name="android:insetRight">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+
+        <!-- 기본 배경/글자색 -->
+        <item name="backgroundTint">@android:color/white</item>
+        <item name="android:textColor">@android:color/darker_gray</item>
+    </style>
+    <style name="SaveItDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <!-- 팝업처럼 보이게: 모서리 둥글게 + 배경 흰색 -->
+        <item name="android:windowMinWidthMajor">90%</item>
+        <item name="android:windowMinWidthMinor">90%</item>
+        <!-- ✅ DialogFragment 모달 스타일 -->
+        <!-- 모달 배경/딤 -->
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+    </style>
+
+
+</resources>
