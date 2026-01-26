@@ -1,82 +1,112 @@
 package com.example.saveit
 
+import android.app.AppOpsManager
+import android.app.Dialog
+import android.app.usage.UsageEvents
+import android.app.usage.UsageStatsManager
+import android.content.Context
+import android.content.res.ColorStateList
+import android.os.Build
 import android.os.Bundle
+import android.os.Process
 import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.widget.TextView
+import android.widget.Toast
+import androidx.core.content.ContextCompat
+import androidx.core.database.getIntOrNull
+import androidx.core.database.getStringOrNull
 import com.example.saveit.model.SubscriptionEntity
 import com.example.saveit.repository.SubscriptionRepository
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import java.util.Calendar
+import java.util.Locale
+import kotlin.concurrent.thread
 import kotlin.math.min
 
 class SubscriptionDetailDialogFragment : BottomSheetDialogFragment() {
 
     companion object {
+        const val ARG_SUB_ID = "arg_sub_id"
         const val RESULT_KEY = "sub_detail_changed"
-        private const val ARG_SUB_ID = "arg_sub_id"
 
-        private const val CANCEL_MAX = 10
-        private const val ACTIVE_MIN = 16
+        // ✅ 상태 기준 (요청대로)
+        private const val CANCEL_MAX = 10          // 1~10: 해지 예정
+        private const val ACTIVE_MIN = 11          // 11 이상: 활성
 
         fun newInstance(subscriptionId: Long): SubscriptionDetailDialogFragment {
-            return SubscriptionDetailDialogFragment().apply {
-                arguments = Bundle().apply { putLong(ARG_SUB_ID, subscriptionId) }
-            }
+            val f = SubscriptionDetailDialogFragment()
+            f.arguments = Bundle().apply { putLong(ARG_SUB_ID, subscriptionId) }
+            return f
         }
     }
 
     private lateinit var repo: SubscriptionRepository
-    private var subId: Long = -1L
-    private var sub: SubscriptionEntity? = null
-    private var editMode = false
 
-    // Views
     private lateinit var tvBack: TextView
-    private lateinit var tvService: TextView
-    private lateinit var tvPlan: TextView
+    private lateinit var tvServiceName: TextView
     private lateinit var tvCategory: TextView
-
+    private lateinit var tvPlan: TextView
     private lateinit var tvPrice: TextView
     private lateinit var tvNextPayDate: TextView
     private lateinit var tvDday: TextView
 
-    private lateinit var btnActive: MaterialButton
-    private lateinit var btnUnused: MaterialButton
-    private lateinit var btnCancel: MaterialButton
-
     private lateinit var etMemo: TextInputEditText
-
     private lateinit var btnEdit: MaterialButton
     private lateinit var btnSave: MaterialButton
     private lateinit var btnDelete: MaterialButton
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        subId = arguments?.getLong(ARG_SUB_ID, -1L) ?: -1L
-    }
+    private lateinit var btnActive: MaterialButton
+    private lateinit var btnUnused: MaterialButton
+    private lateinit var btnCancel: MaterialButton
+    private lateinit var tvUsageNote: TextView
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        return inflater.inflate(R.layout.dialog_subscription_detail, container, false)
-    }
+    private var sub: SubscriptionEntity? = null
+    private var editMode = false
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
+    override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
+        val dialog = super.onCreateDialog(savedInstanceState)
+
+        val v = LayoutInflater.from(requireContext())
+            .inflate(R.layout.dialog_subscription_detail, null, false)
 
         repo = SubscriptionRepository(requireContext())
-        repo.currentUserId = "demo"
+        repo.currentUserId = getUserIdOrDemo()
 
-        bind(view)
+        bindViews(v)
+        setupClicks()
+
+        val subId = arguments?.getLong(ARG_SUB_ID) ?: -1L
+        if (subId > 0) load(subId)
+
+        dialog.setContentView(v)
+        return dialog
+    }
+
+    private fun bindViews(v: View) {
+        tvBack = v.findViewById(R.id.tvBack)
+        tvServiceName = v.findViewById(R.id.tvServiceName)
+        tvCategory = v.findViewById(R.id.tvCategory)
+        tvPlan = v.findViewById(R.id.tvPlan)
+        tvPrice = v.findViewById(R.id.tvPrice)
+        tvNextPayDate = v.findViewById(R.id.tvNextPayDate)
+        tvDday = v.findViewById(R.id.tvDday)
+
+        etMemo = v.findViewById(R.id.etMemo)
+        btnEdit = v.findViewById(R.id.btnEdit)
+        btnSave = v.findViewById(R.id.btnSave)
+        btnDelete = v.findViewById(R.id.btnDelete)
+
+        btnActive = v.findViewById(R.id.btnStatusActive)
+        btnUnused = v.findViewById(R.id.btnStatusUnused)
+        btnCancel = v.findViewById(R.id.btnStatusCancel)
+        tvUsageNote = v.findViewById(R.id.tvUsageNote)
+    }
+
+    private fun setupClicks() {
         tvBack.setOnClickListener { dismiss() }
-
-        load()
 
         btnEdit.setOnClickListener {
             editMode = true
@@ -84,16 +114,17 @@ class SubscriptionDetailDialogFragment : BottomSheetDialogFragment() {
         }
 
         btnSave.setOnClickListener {
-            val memo = etMemo.text?.toString()?.trim()
+            val memo = etMemo.text?.toString()?.trim().orEmpty().ifBlank { null }
             val s = sub ?: return@setOnClickListener
 
             repo.updateUserSubscriptionMemo(s.subscriptionId, memo)
 
-            // 홈 새로고침 트리거
             parentFragmentManager.setFragmentResult(
                 RESULT_KEY,
                 Bundle().apply { putBoolean("changed", true) }
             )
+
+            Toast.makeText(requireContext(), "저장 완료", Toast.LENGTH_SHORT).show()
             dismiss()
         }
 
@@ -105,124 +136,239 @@ class SubscriptionDetailDialogFragment : BottomSheetDialogFragment() {
                 RESULT_KEY,
                 Bundle().apply { putBoolean("changed", true) }
             )
+
+            Toast.makeText(requireContext(), "삭제 완료", Toast.LENGTH_SHORT).show()
             dismiss()
         }
     }
 
-    private fun bind(v: View) {
-        tvBack = v.findViewById(R.id.tvBack)
-
-        tvService = v.findViewById(R.id.tvServiceName)
-        tvPlan = v.findViewById(R.id.tvPlan)
-        tvCategory = v.findViewById(R.id.tvCategory)
-
-        tvPrice = v.findViewById(R.id.tvPrice)
-        tvNextPayDate = v.findViewById(R.id.tvNextPayDate)
-        tvDday = v.findViewById(R.id.tvDday)
-
-        btnActive = v.findViewById(R.id.btnStatusActive)
-        btnUnused = v.findViewById(R.id.btnStatusUnused)
-        btnCancel = v.findViewById(R.id.btnStatusCancel)
-
-        etMemo = v.findViewById(R.id.etMemo)
-
-        btnEdit = v.findViewById(R.id.btnEdit)
-        btnSave = v.findViewById(R.id.btnSave)
-        btnDelete = v.findViewById(R.id.btnDelete)
-    }
-
-    private fun load() {
-        sub = repo.getUserSubscriptionDetail(subId)
-
-        val s = sub
+    private fun load(subscriptionId: Long) {
+        val s = repo.getUserSubscriptionDetail(subscriptionId)
+        sub = s
         if (s == null) {
-            tvService.text = "데이터를 찾을 수 없어요."
-            btnEdit.isEnabled = false
-            btnSave.isEnabled = false
-            btnDelete.isEnabled = false
+            Toast.makeText(requireContext(), "데이터를 불러오지 못했어요.", Toast.LENGTH_SHORT).show()
+            dismiss()
             return
         }
 
-        tvService.text = s.serviceName
-        tvPlan.text = s.planName?.ifBlank { "-" } ?: "-"
-        tvCategory.text = s.category?.ifBlank { "-" } ?: "-"
+        renderDetail(s)
+        renderEditMode()
 
-        tvPrice.text = String.format("%,d원", s.standalonePrice)
+        // ✅ 상태 표시 (화면에 실제 결과가 나오게)
+        loadUsageAndRenderStatus(s.serviceName)
+    }
 
-        val (nextDateText, ddayText) = calcNextPayText(s.billingDay)
-        tvNextPayDate.text = nextDateText
+    private fun renderDetail(s: SubscriptionEntity) {
+        tvServiceName.text = s.serviceName
+        tvCategory.text = s.category ?: "-"
+        tvPlan.text = s.planName ?: "-"
+        tvPrice.text = "${s.standalonePrice}원"
+
+        val (nextPayText, ddayText) = calcNextPayText(s.billingDay)
+        tvNextPayDate.text = nextPayText
         tvDday.text = ddayText
 
-        // ✅ 구독 상태 버튼 활성화(색 강조) - 사용횟수는 일단 0으로 두고, 나중에 AppOps 붙이면 됨
-        val usageCount = 0 // TODO: AppOpsManager/UsageStats로 계산해서 넣기
-        renderStatus(usageCount)
-
         etMemo.setText(s.memo ?: "")
-        editMode = false
-        renderEditMode()
     }
 
     private fun renderEditMode() {
-        // 기본은 읽기모드: 메모 편집 불가
         etMemo.isEnabled = editMode
         btnSave.isEnabled = editMode
     }
 
-    private fun renderStatus(usageCount: Int) {
-        // 기준:
-        // 미사용: 0
-        // 해지 예정: 1~10 (또는 11~15도 여기로)
-        // 활성: 16 이상
-        val state = when {
-            usageCount == 0 -> "UNUSED"
-            usageCount >= ACTIVE_MIN -> "ACTIVE"
-            else -> "CANCEL"
+    /**
+     * 로그인/회원가입 붙어도 깨지지 않게:
+     * - SharedPreferences user_id 있으면 그걸 사용
+     * - 없으면 demo fallback
+     */
+    private fun getUserIdOrDemo(): String {
+        val ctx = requireContext()
+        val sp = ctx.getSharedPreferences("saveit_prefs", Context.MODE_PRIVATE)
+        return sp.getString("user_id", null)
+            ?: sp.getString("currentUserId", null)
+            ?: sp.getString("USER_ID", null)
+            ?: "demo"
+    }
+
+    private fun loadUsageAndRenderStatus(serviceName: String) {
+        tvUsageNote.text = "사용 횟수 계산중..."
+
+        val pkg = resolvePackageName(serviceName)
+        if (pkg == null) {
+            renderStatusUnknown(
+                "앱 사용횟수를 계산하려면 서비스명 → 패키지명 매핑이 필요해요.\n" +
+                        "(예: Netflix → com.netflix.mediaclient)\n" +
+                        "resolvePackageName()에 매핑을 추가해줘."
+            )
+            return
         }
 
-        // 버튼은 지금 "표시용" (사용자가 눌러 바꾸는 기능은 나중에)
-        btnActive.isEnabled = false
-        btnUnused.isEnabled = false
-        btnCancel.isEnabled = false
+        // ✅ 회원가입 때 권한을 이미 받았다면 여기서는 “확인만” 하고 끝
+        if (!hasUsageStatsPermission()) {
+            renderStatusUnknown(
+                "앱 사용기록 권한(Usage Access)이 꺼져있어요.\n" +
+                        "설정 > 애플리케이션 > 특별 접근 > 사용기록 접근에서 SaveIt을 허용해줘."
+            )
+            return
+        }
 
-        // 선택된 것만 enabled처럼 보이게
-        btnActive.isChecked = state == "ACTIVE"
-        btnUnused.isChecked = state == "UNUSED"
-        btnCancel.isChecked = state == "CANCEL"
+        thread {
+            val count = countLaunchesLast30Days(pkg)
+
+            if (!isAdded) return@thread
+            requireActivity().runOnUiThread {
+                if (!isAdded) return@runOnUiThread
+                renderStatus(count)
+            }
+        }
+    }
+
+    private fun renderStatus(usageCount: Int) {
+        val stateLabel = when {
+            usageCount == 0 -> "미사용"
+            usageCount >= ACTIVE_MIN -> "활성"
+            else -> "해지 예정"
+        }
+
+        tvUsageNote.text =
+            "최근 30일 사용 횟수: ${usageCount}회 · $stateLabel\n" +
+                    "(0=미사용, 1~${CANCEL_MAX}=해지 예정, ${ACTIVE_MIN}+=활성)"
+
+        when {
+            usageCount == 0 -> styleStatusButtons(selected = btnUnused)
+            usageCount >= ACTIVE_MIN -> styleStatusButtons(selected = btnActive)
+            else -> styleStatusButtons(selected = btnCancel)
+        }
+    }
+
+    private fun renderStatusUnknown(message: String) {
+        tvUsageNote.text = message
+        styleStatusButtons(selected = null)
+    }
+
+    private fun styleStatusButtons(selected: MaterialButton?) {
+        val ctx = requireContext()
+
+        val orange = ContextCompat.getColor(ctx, R.color.brand_orange)
+        val white = ContextCompat.getColor(ctx, R.color.white)
+        val tertiary = ContextCompat.getColor(ctx, R.color.text_tertiary)
+
+        fun apply(btn: MaterialButton, isSelected: Boolean) {
+            btn.isClickable = false
+            btn.isFocusable = false
+            btn.isEnabled = true  // disabled로 만들면 회색으로 죽어서 “선택 강조”가 안 보임
+
+            if (isSelected) {
+                btn.backgroundTintList = ColorStateList.valueOf(orange)
+                btn.setTextColor(ContextCompat.getColor(ctx, android.R.color.white))
+                btn.strokeWidth = 0
+                btn.strokeColor = null
+            } else {
+                btn.backgroundTintList = ColorStateList.valueOf(white)
+                btn.setTextColor(tertiary)
+                btn.strokeWidth = (2f * resources.displayMetrics.density).toInt()
+                btn.strokeColor = ColorStateList.valueOf(tertiary)
+            }
+        }
+
+        apply(btnActive, selected === btnActive)
+        apply(btnUnused, selected === btnUnused)
+        apply(btnCancel, selected === btnCancel)
+    }
+
+    private fun hasUsageStatsPermission(): Boolean {
+        val ctx = requireContext()
+        val appOps = ctx.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
+        val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            appOps.unsafeCheckOpNoThrow(
+                AppOpsManager.OPSTR_GET_USAGE_STATS,
+                Process.myUid(),
+                ctx.packageName
+            )
+        } else {
+            @Suppress("DEPRECATION")
+            appOps.checkOpNoThrow(
+                AppOpsManager.OPSTR_GET_USAGE_STATS,
+                Process.myUid(),
+                ctx.packageName
+            )
+        }
+        return mode == AppOpsManager.MODE_ALLOWED
+    }
+
+    /**
+     * 최근 30일 “실행 횟수”를 근사치로 계산:
+     * - ACTIVITY_RESUMED 이벤트를 카운트
+     * - 같은 세션에서 여러 번 RESUMED 잡히는 걸 줄이려고 10초 디바운스
+     */
+    private fun countLaunchesLast30Days(targetPackage: String): Int {
+        val ctx = requireContext()
+        val usm = ctx.getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
+
+        val end = System.currentTimeMillis()
+        val start = end - 30L * 24 * 60 * 60 * 1000
+
+        val events = usm.queryEvents(start, end)
+        val e = UsageEvents.Event()
+
+        var count = 0
+        var lastCountedAt = 0L
+
+        while (events.hasNextEvent()) {
+            events.getNextEvent(e)
+            if (e.packageName == targetPackage && e.eventType == UsageEvents.Event.ACTIVITY_RESUMED) {
+                if (e.timeStamp - lastCountedAt > 10_000) {
+                    count++
+                    lastCountedAt = e.timeStamp
+                }
+            }
+        }
+        return count
+    }
+
+    /**
+     * util 파일 없이 Fragment 안에서 처리.
+     * 여기 매핑에 너희가 쓰는 서비스들 계속 추가하면 됨.
+     */
+    private fun resolvePackageName(serviceName: String): String? {
+        val s = serviceName.lowercase(Locale.getDefault())
+
+        return when {
+            s.contains("netflix") || s.contains("넷플") -> "com.netflix.mediaclient"
+            s.contains("disney") || s.contains("디즈니") -> "com.disney.disneyplus"
+            s.contains("youtube") || s.contains("유튜브") -> "com.google.android.youtube"
+            s.contains("spotify") || s.contains("스포티파이") -> "com.spotify.music"
+            s.contains("melon") || s.contains("멜론") -> "com.iloen.melon"
+            s.contains("tving") || s.contains("티빙") -> "net.cj.cjhv.tv"
+            s.contains("wavve") || s.contains("웨이브") -> "kr.co.wavve"
+            s.contains("coupang") || s.contains("쿠팡") -> "com.coupang.mobile"
+            else -> null
+        }
     }
 
     private fun calcNextPayText(billingDay: Int): Pair<String, String> {
-        val today = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, 0)
-            set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
+        val cal = Calendar.getInstance()
+        val today = cal.clone() as Calendar
+
+        val year = cal.get(Calendar.YEAR)
+        val month = cal.get(Calendar.MONTH)
+
+        cal.set(Calendar.DAY_OF_MONTH, min(billingDay, cal.getActualMaximum(Calendar.DAY_OF_MONTH)))
+        if (!cal.after(today)) {
+            cal.add(Calendar.MONTH, 1)
+            cal.set(Calendar.DAY_OF_MONTH, min(billingDay, cal.getActualMaximum(Calendar.DAY_OF_MONTH)))
         }
 
-        val target = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, 0)
-            set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
+        val y = cal.get(Calendar.YEAR)
+        val m = cal.get(Calendar.MONTH) + 1
+        val d = cal.get(Calendar.DAY_OF_MONTH)
 
-            val maxDay = getActualMaximum(Calendar.DAY_OF_MONTH)
-            set(Calendar.DAY_OF_MONTH, min(billingDay, maxDay))
-        }
+        val nextPay = String.format("%04d-%02d-%02d", y, m, d)
 
-        if (target.before(today)) {
-            target.add(Calendar.MONTH, 1)
-            val maxDay = target.getActualMaximum(Calendar.DAY_OF_MONTH)
-            target.set(Calendar.DAY_OF_MONTH, min(billingDay, maxDay))
-        }
+        val diffMillis = cal.timeInMillis - today.timeInMillis
+        val diffDays = (diffMillis / (24 * 60 * 60 * 1000)).toInt()
+        val dday = if (diffDays == 0) "D-DAY" else "D-$diffDays"
 
-        val diffMs = target.timeInMillis - today.timeInMillis
-        val dday = (diffMs / (24L * 60L * 60L * 1000L)).toInt()
-
-        val y = target.get(Calendar.YEAR)
-        val m = target.get(Calendar.MONTH) + 1
-        val d = target.get(Calendar.DAY_OF_MONTH)
-
-        val dateText = "${y}년 ${m}월 ${d}일"
-        val ddayText = "D-$dday"
-        return dateText to ddayText
+        return "다음 결제일: $nextPay" to dday
     }
 }
