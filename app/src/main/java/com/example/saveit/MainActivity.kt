@@ -74,7 +74,7 @@ class MainActivity : AppCompatActivity() {
     private fun loadFromDb() {
         val userId = SessionManager.getUserId(this) ?: return
 
-        // ✅ 안전장치: 혹시 repo가 demo로 바뀌어도 매번 로그인 유저로 복구
+        // 안전장치: 혹시 repo가 demo로 바뀌어도 매번 로그인 유저로 복구
         repo.currentUserId = userId
 
         // 이번 주 결제 예정

@@ -57,7 +57,7 @@ class SplashActivity : AppCompatActivity() {
             startActivity(Intent(this, SignupNicknameActivity::class.java))
         }
 
-        // 4. 자원 닫기 및 스플래시 종료
+        // 자원 닫기 및 스플래시 종료
         userCursor.close()
         sqliteDB.close()
         finish()

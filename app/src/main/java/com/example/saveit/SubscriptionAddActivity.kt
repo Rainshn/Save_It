@@ -63,16 +63,16 @@ class SubscriptionAddActivity : AppCompatActivity() {
 
         tvBack.setOnClickListener { finish() }
 
-        // ✅ 시작일 기본값: 오늘
+        // 시작일 기본값: 오늘
         setStartDateUi(startCal)
 
-        // ✅ 서비스 자동완성 세팅
+        // 서비스 자동완성 세팅
         setupServiceAutoComplete()
 
-        // ✅ 시작일 클릭 → 달력
+        // 시작일 클릭 → 달력
         etStartDate.setOnClickListener { openDatePicker() }
 
-        // ✅ 수정 모드 기존값 채우기
+        // 수정 모드 기존값 채우기
         editSubId = intent.getLongExtra(EXTRA_SUB_ID, -1L)
         if (editSubId > 0) {
             val sub = repo.getById(editSubId)

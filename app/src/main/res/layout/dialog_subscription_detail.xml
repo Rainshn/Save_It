@@ -7,7 +7,7 @@
     android:orientation="vertical"
     android:background="@color/white">
 
-    <!-- ✅ 스크롤 영역 (위 컨텐츠) -->
+    <!-- 스크롤 영역 (위 컨텐츠) -->
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll"
         android:layout_width="match_parent"
@@ -274,12 +274,12 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ✅ 스크롤 영역 끝 -->
+            <!-- 스크롤 영역 끝 -->
         </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>
 
-    <!-- ✅ 하단 고정 버튼바 -->
+    <!-- 하단 고정 버튼바 -->
     <LinearLayout
         android:id="@+id/bottomBar"
         android:layout_width="match_parent"

@@ -69,7 +69,7 @@ class DBHelper_User(context: Context) : SQLiteOpenHelper(context, "saveitDB", nu
                     ")"
         )
 
-        // ✅ seed 데이터 (중복 삽입 방지: 기존에 Netflix row가 없을 때만)
+        // seed 데이터 (중복 삽입 방지: 기존에 Netflix row가 없을 때만)
         val c = db.rawQuery(
             "SELECT COUNT(*) FROM t_subscription WHERE service_name='Netflix' AND plan_name='광고형 스탠다드'",
             null
@@ -88,7 +88,6 @@ class DBHelper_User(context: Context) : SQLiteOpenHelper(context, "saveitDB", nu
     override fun onUpgrade(db: SQLiteDatabase?, oldVersion: Int, newVersion: Int) {
         db ?: return
 
-        // 개발 단계에서는 전체 재생성 방식이 편함
         db.execSQL("DROP TABLE IF EXISTS t_user")
         db.execSQL("DROP TABLE IF EXISTS t_user_setting")
         db.execSQL("DROP TABLE IF EXISTS t_subscription")

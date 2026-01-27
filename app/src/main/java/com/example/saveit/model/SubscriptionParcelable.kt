@@ -8,12 +8,12 @@ data class SubscriptionParcelable(
     val userId: String,
     val serviceName: String,
     val category: String?,
-    val planName: String?,          // ✅ 추가
+    val planName: String?,
     val standalonePrice: Int,
     val billingDay: Int,
     val startDate: String?,
     val memo: String?,
-    val status: String              // ✅ status 유지
+    val status: String
 ) : Parcelable {
 
     fun toDomain(): Subscription {
@@ -22,12 +22,12 @@ data class SubscriptionParcelable(
             userId = userId,
             serviceName = serviceName,
             category = category,
-            planName = planName,                    // ✅ 추가
+            planName = planName,
             standalonePrice = standalonePrice,
             billingDay = billingDay,
             startDate = startDate,
             memo = memo,
-            status = status                         // ✅ 이 줄이 이제 에러 안 남
+            status = status
         )
     }
 
@@ -54,7 +54,7 @@ data class SubscriptionParcelable(
                 userId = s.userId,
                 serviceName = s.serviceName,
                 category = s.category,
-                planName = s.planName,               // ✅ 추가
+                planName = s.planName,
                 standalonePrice = s.standalonePrice,
                 billingDay = s.billingDay,
                 startDate = s.startDate,

@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <!-- 너가 쓰는 공통 색이 없으면 일단 시스템 색으로라도 빌드되게 구성 -->
-    <!-- 필요하면 @color/brand_orange, @color/text_secondary 등을 colors.xml에 추가해줘 -->
-
     <style name="SegmentButton" parent="Widget.Material3.Button">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">match_parent</item>
@@ -27,12 +23,10 @@
         <!-- 팝업처럼 보이게: 모서리 둥글게 + 배경 흰색 -->
         <item name="android:windowMinWidthMajor">90%</item>
         <item name="android:windowMinWidthMinor">90%</item>
-        <!-- ✅ DialogFragment 모달 스타일 -->
+        <!-- DialogFragment 모달 스타일 -->
         <!-- 모달 배경/딤 -->
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowCloseOnTouchOutside">true</item>
         <item name="android:backgroundDimEnabled">true</item>
     </style>
-
-
 </resources>

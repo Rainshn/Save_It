@@ -1,6 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-
     <style name="Base.Theme.SaveIt" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- 원래 다크용 item들 있으면 유지 -->
     </style>
 </resources>

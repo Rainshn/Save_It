@@ -17,12 +17,12 @@ class SaveItApp : Application() {
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
 
             override fun onActivityResumed(activity: Activity) {
-                // ✅ 1) 로그인 화면이면: 로그인 버튼 누르는 순간 userId 저장 (LoginActivity 수정 없이)
+                // 1) 로그인 화면이면: 로그인 버튼 누르는 순간 userId 저장 (LoginActivity 수정 없이)
                 if (activity is LoginActivity) {
                     hookLoginButton(activity)
                 }
 
-                // ✅ 2) 어떤 화면이든: repo.currentUserId를 "현재 로그인 유저"로 강제 주입
+                // 2) 어떤 화면이든: repo.currentUserId를 "현재 로그인 유저"로 강제 주입
                 val uid = SessionManager.getUserId(activity)
                 if (!uid.isNullOrBlank()) {
                     forceSetUserIdIntoRepositories(activity, uid)
@@ -46,7 +46,7 @@ class SaveItApp : Application() {
         if (btnLogin.getTag(R.id.btnLogin) == true) return
         btnLogin.setTag(R.id.btnLogin, true)
 
-        // ✅ 터치 순간 userId 저장 -> 기존 onClick(로그인 검증/화면이동)은 그대로 진행
+        // 터치 순간 userId 저장 -> 기존 onClick(로그인 검증/화면이동)은 그대로 진행
         btnLogin.setOnTouchListener { _, event ->
             if (event.action == MotionEvent.ACTION_DOWN) {
                 val inputId = edtLoginId.text?.toString()?.trim().orEmpty()

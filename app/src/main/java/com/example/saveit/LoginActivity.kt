@@ -11,7 +11,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
 class LoginActivity : AppCompatActivity() {
-    // 강의 자료 방식의 지연 초기화 변수 선언
+    // 지연 초기화 변수 선언
     lateinit var dbHelper: DBHelper_User
     lateinit var sqliteDB: SQLiteDatabase
 

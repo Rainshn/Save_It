@@ -5,28 +5,27 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFF8EF"
+    android:background="#FFFEFA"
     android:fillViewport="true"
     android:padding="16dp"
     tools:context=".MainActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:paddingTop="5dp"
+        android:paddingTop="10dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
         <!-- 로고 -->
         <ImageView
             android:id="@+id/imgLogo"
-            android:layout_width="120dp"
-            android:layout_height="40dp"
-            android:paddingTop="10dp"
+            android:layout_width="80dp"
+            android:layout_height="18dp"
             android:src="@drawable/saveit_logo"
             android:contentDescription="SaveIt 로고"
             android:adjustViewBounds="true"
-            android:scaleType="fitCenter"
+            app:layout_constraintBottom_toBottomOf="@+id/btnAdd"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toTopOf="@id/btnAdd"/>
 
 
         <!-- + 버튼 (두 번째 코드 id: btnAdd) -->
@@ -37,7 +36,7 @@
             android:paddingTop="15dp"
             android:id="@+id/btnAdd"
             android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_height="40dp"
             android:background="@android:color/transparent"
             android:src="@drawable/add"
             android:scaleType="centerInside"
@@ -45,7 +44,6 @@
             android:contentDescription="add"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
-
 
 
         <androidx.cardview.widget.CardView
@@ -65,7 +63,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="#FFFAF1"
-                android:padding="16dp">
+                android:clipChildren="false"
+                android:padding="0dp">
 
                 <TextView
                     android:id="@+id/textView"
@@ -76,6 +75,8 @@
                     android:textColor="@color/black"
                     android:textSize="13sp"
                     android:textStyle="bold"
+                    android:paddingTop="25dp"
+                    android:paddingLeft="20dp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -87,19 +88,24 @@
                     android:text="0원"
                     android:textColor="#8E7145"
                     android:textSize="30sp"
+                    android:paddingLeft="20dp"
+                    android:paddingBottom="25dp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
                 <ImageView
                     android:id="@+id/imgCoin"
-                    android:layout_width="140dp"
-                    android:layout_height="140dp"
-                    android:src="@drawable/img_mascot"
-                    android:scaleType="fitCenter"
+                    android:layout_width="220dp"
+                    android:layout_height="220dp"
                     android:contentDescription="coin"
-                    app:layout_constraintEnd_toEndOf="parent"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/img_mascot"
+                    android:translationX="50dp"
+                    android:translationY="10dp"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.267" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.cardview.widget.CardView>
@@ -130,9 +136,9 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="이번 주 결제 예정"
+            android:text="이번 주 결제예정"
             android:textStyle="bold"
-            android:textSize="18sp"
+            android:textSize="16sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@id/cardView2"/>

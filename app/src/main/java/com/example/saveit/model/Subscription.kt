@@ -5,13 +5,10 @@ data class Subscription(
     val userId: String,
     val serviceName: String,
     val category: String?,
-    val planName: String?,          // ✅ 추가
+    val planName: String?,
     val standalonePrice: Int,
     val billingDay: Int,
     val startDate: String?,
     val memo: String?,
-    val status: String              // ✅ 추가 (ACTIVE 등)
+    val status: String
 )
-
-
-//enum class SubStatus { ACTIVE, UNUSED, CANCEL_PLANNED }

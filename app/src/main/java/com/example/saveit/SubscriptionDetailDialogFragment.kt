@@ -154,7 +154,7 @@ class SubscriptionDetailDialogFragment : BottomSheetDialogFragment() {
         renderDetail(s)
         renderEditMode()
 
-        // ✅ 상태 표시 (화면에 실제 결과가 나오게)
+        // 상태 표시 (화면에 실제 결과가 나오게)
         loadUsageAndRenderStatus(s.serviceName)
     }
 
@@ -203,7 +203,7 @@ class SubscriptionDetailDialogFragment : BottomSheetDialogFragment() {
             return
         }
 
-        // ✅ 회원가입 때 권한을 이미 받았다면 여기서는 “확인만” 하고 끝
+        // 회원가입 때 권한을 이미 받았다면 여기서는 “확인만” 하고 끝
         if (!hasUsageStatsPermission()) {
             renderStatusUnknown(
                 "앱 사용기록 권한(Usage Access)이 꺼져있어요.\n" +
@@ -328,7 +328,6 @@ class SubscriptionDetailDialogFragment : BottomSheetDialogFragment() {
 
     /**
      * util 파일 없이 Fragment 안에서 처리.
-     * 여기 매핑에 너희가 쓰는 서비스들 계속 추가하면 됨.
      */
     private fun resolvePackageName(serviceName: String): String? {
         val s = serviceName.lowercase(Locale.getDefault())
@@ -411,7 +410,7 @@ class SubscriptionDetailDialogFragment : BottomSheetDialogFragment() {
                 "notion.id"
 
             // Google Workspace는 '하나의 앱'이라기보다 Gmail/Drive/Meet 등 묶음이라,
-            // 여기선 대표로 Drive(구글 드라이브)로 매핑 (원하면 후보 리스트 방식으로 바꿔줄게)
+            // 여기선 대표로 Drive(구글 드라이브)로 매핑
             s.contains("google workspace") || s.contains("구글 워크스페이스") || s.contains("workspace") ->
                 "com.google.android.apps.docs"
 
@@ -425,7 +424,7 @@ class SubscriptionDetailDialogFragment : BottomSheetDialogFragment() {
                 "com.figma.mirror"
 
             // GAME
-            // Game Pass는 전용앱이 사라지거나 지역에 따라 달라서, 현재는 Xbox 앱으로 매핑하는 편이 안전함
+            // Game Pass는 전용앱이 사라지거나 지역에 따라 달라서, 현재는 Xbox 앱으로 매핑하는 편이 안전
             s.contains("xbox") || s.contains("game pass") || s.contains("게임패스") ->
                 "com.microsoft.xboxone.smartglass"
 

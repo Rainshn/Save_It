@@ -14,7 +14,7 @@ class SignupNicknameActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_signup_nickname) // XML 파일명에 주의하세요
+        setContentView(R.layout.activity_signup_nickname)
 
         // 위젯 연결
         edtNickname = findViewById(R.id.edtNickname)
