@@ -28,5 +28,8 @@
     <!-- (선택) 칩 배경 기본 -->
     <color name="chip_bg">#00000000</color>
 
+
+    <color name="black">#FF000000</color>
+
 </resources>
 

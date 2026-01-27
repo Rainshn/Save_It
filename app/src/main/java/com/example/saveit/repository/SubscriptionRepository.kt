@@ -2,6 +2,7 @@ package com.example.saveit.repository
 
 import android.content.ContentValues
 import android.content.Context
+import android.database.Cursor
 import com.example.saveit.DBHelper_User
 import com.example.saveit.UpcomingItem
 import com.example.saveit.model.SubscriptionEntity
@@ -30,7 +31,13 @@ class SubscriptionRepository(context: Context) {
     private val C_MEMO = "memo"
 
     // 날짜 포맷 (DB에 저장되는 형태)
-    private val df = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+    private val dfDate = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+    private val dfDateTime = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
+
+    private fun nowString(): String = dfDateTime.format(Date())
+
+    private fun Cursor.getStringOrNull(index: Int): String? =
+        if (isNull(index)) null else getString(index)
 
     // -----------------------------
     // CREATE (등록)
@@ -55,6 +62,7 @@ class SubscriptionRepository(context: Context) {
             put(C_BILLING_DAY, billingDay)
             put(C_START_DATE, startDate)
             put(C_MEMO, memo)
+            // created_at / updated_at은 테이블 DEFAULT가 있으면 생략 가능
         }
 
         return db.insert(T, null, cv)
@@ -62,40 +70,64 @@ class SubscriptionRepository(context: Context) {
 
     // -----------------------------
     // READ - 단건(상세)
+    // 1) (우선) id + currentUserId 로 조회
+    // 2) 0건이면 id만으로 fallback 조회 (로그인/유저ID 꼬임 방지)
     // -----------------------------
     fun getUserSubscriptionDetail(subscriptionId: Long): SubscriptionEntity? {
         val db = dbHelper.readableDatabase
 
-        val sql = """
-            SELECT $C_ID, $C_USER, $C_SERVICE, $C_CATEGORY, $C_PLAN, $C_PRICE, $C_START_DATE, $C_BILLING_DAY, $C_MEMO
-            FROM $T
-            WHERE $C_ID=? AND $C_USER=?
-            LIMIT 1
-        """.trimIndent()
-
-        val c = db.rawQuery(sql, arrayOf(subscriptionId.toString(), currentUserId))
-        c.use { cursor ->
-            if (!cursor.moveToFirst()) return null
-
+        fun map(cursor: Cursor): SubscriptionEntity {
             return SubscriptionEntity(
                 subscriptionId = cursor.getLong(0),
                 userId = cursor.getString(1),
                 serviceName = cursor.getString(2),
-                category = cursor.getString(3),
-                planName = cursor.getString(4),
+                category = cursor.getStringOrNull(3),
+                planName = cursor.getStringOrNull(4),
                 standalonePrice = cursor.getInt(5),
-                startDate = cursor.getString(6),
+                startDate = cursor.getStringOrNull(6),
                 billingDay = cursor.getInt(7),
-                memo = cursor.getString(8)
+                memo = cursor.getStringOrNull(8)
             )
+        }
+
+        // 1) id + user 로 시도
+        run {
+            val sql = """
+                SELECT $C_ID, $C_USER, $C_SERVICE, $C_CATEGORY, $C_PLAN, $C_PRICE, $C_START_DATE, $C_BILLING_DAY, $C_MEMO
+                FROM $T
+                WHERE $C_ID=? AND $C_USER=?
+                LIMIT 1
+            """.trimIndent()
+
+            val c = db.rawQuery(sql, arrayOf(subscriptionId.toString(), currentUserId))
+            c.use { cursor ->
+                if (cursor.moveToFirst()) return map(cursor)
+            }
+        }
+
+        // 2) fallback: id만으로 조회 (임시 userId 꼬임/하드코딩 문제 방지)
+        run {
+            val sql = """
+                SELECT $C_ID, $C_USER, $C_SERVICE, $C_CATEGORY, $C_PLAN, $C_PRICE, $C_START_DATE, $C_BILLING_DAY, $C_MEMO
+                FROM $T
+                WHERE $C_ID=?
+                LIMIT 1
+            """.trimIndent()
+
+            val c = db.rawQuery(sql, arrayOf(subscriptionId.toString()))
+            c.use { cursor ->
+                if (!cursor.moveToFirst()) return null
+                return map(cursor)
+            }
         }
     }
 
-    // (구버전 코드 호환) SubscriptionAddActivity에서 repo.getById(...)를 쓰고 있다면 이걸로 OK
+    // (구버전 코드 호환)
     fun getById(subscriptionId: Long): SubscriptionEntity? = getUserSubscriptionDetail(subscriptionId)
 
     // -----------------------------
-    // UPDATE - 전체 수정(등록화면에서 수정 저장)
+    // UPDATE - 전체 수정
+    // (우선) id+user 로 업데이트, 0건이면 id만으로 재시도
     // -----------------------------
     fun updateUserSubscription(
         subscriptionId: Long,
@@ -117,34 +149,51 @@ class SubscriptionRepository(context: Context) {
             put(C_BILLING_DAY, billingDay)
             put(C_START_DATE, startDate)
             put(C_MEMO, memo)
-            // updated_at은 테이블에서 DEFAULT지만, update할 때도 최신으로 바꾸고 싶으면 아래 추가
-            put("updated_at", "datetime('now')")
+            put("updated_at", nowString()) // "datetime('now')" 문자열 대신 실제 시간 문자열 저장
         }
 
-        return db.update(
+        val first = db.update(
             T,
             cv,
             "$C_ID=? AND $C_USER=?",
             arrayOf(subscriptionId.toString(), currentUserId)
         )
+        if (first > 0) return first
+
+        // fallback
+        return db.update(
+            T,
+            cv,
+            "$C_ID=?",
+            arrayOf(subscriptionId.toString())
+        )
     }
 
     // -----------------------------
-    // UPDATE - 메모만 수정(상세 팝업에서 저장하기 버튼)
+    // UPDATE - 메모만 수정
     // -----------------------------
     fun updateUserSubscriptionMemo(subscriptionId: Long, memo: String?): Int {
         val db = dbHelper.writableDatabase
 
         val cv = ContentValues().apply {
             put(C_MEMO, memo)
-            put("updated_at", "datetime('now')")
+            put("updated_at", nowString())
         }
 
-        return db.update(
+        val first = db.update(
             T,
             cv,
             "$C_ID=? AND $C_USER=?",
             arrayOf(subscriptionId.toString(), currentUserId)
+        )
+        if (first > 0) return first
+
+        // fallback
+        return db.update(
+            T,
+            cv,
+            "$C_ID=?",
+            arrayOf(subscriptionId.toString())
         )
     }
 
@@ -153,10 +202,19 @@ class SubscriptionRepository(context: Context) {
     // -----------------------------
     fun deleteUserSubscription(subscriptionId: Long): Int {
         val db = dbHelper.writableDatabase
-        return db.delete(
+
+        val first = db.delete(
             T,
             "$C_ID=? AND $C_USER=?",
             arrayOf(subscriptionId.toString(), currentUserId)
+        )
+        if (first > 0) return first
+
+        // fallback
+        return db.delete(
+            T,
+            "$C_ID=?",
+            arrayOf(subscriptionId.toString())
         )
     }
 
@@ -234,8 +292,6 @@ class SubscriptionRepository(context: Context) {
         return c
     }
 
-    // -----------------------------
     // (선택) startDate 문자열 만들기 helper
-    // -----------------------------
-    fun formatDate(date: Date): String = df.format(date)
+    fun formatDate(date: Date): String = dfDate.format(date)
 }

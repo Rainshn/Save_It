@@ -3,6 +3,8 @@ package com.example.saveit
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageButton
+import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.FragmentResultListener
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -13,22 +15,38 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var repo: SubscriptionRepository
     private lateinit var adapter: SubscriptionUpcomingAdapter
+    private lateinit var totalText: TextView
+    private lateinit var dbHelper: DBHelper_User
+
+    private val addLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        loadFromDb()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val userId = SessionManager.getUserId(this)
+        if (userId.isNullOrBlank()) {
+            startActivity(Intent(this, LoginActivity::class.java))
+            finish()
+            return
+        }
+
         setContentView(R.layout.activity_main)
 
-        // ✅ Repository
+        dbHelper = DBHelper_User(this)
+        totalText = findViewById(R.id.totalText)
+
         repo = SubscriptionRepository(this).apply {
-            currentUserId = "demo"
+            currentUserId = userId
         }
 
-        // ✅ + 버튼 → 구독 등록 화면
         findViewById<ImageButton>(R.id.btnAdd).setOnClickListener {
-            startActivity(Intent(this, SubscriptionAddActivity::class.java))
+            addLauncher.launch(Intent(this, SubscriptionAddActivity::class.java))
         }
 
-        // ✅ RecyclerView
         val rv = findViewById<RecyclerView>(R.id.rvUpcoming)
         rv.layoutManager = LinearLayoutManager(this)
 
@@ -39,13 +57,10 @@ class MainActivity : AppCompatActivity() {
         }
         rv.adapter = adapter
 
-        // ✅ 팝업에서 저장/삭제/수정 후 닫힐 때 홈 리스트 새로고침
         supportFragmentManager.setFragmentResultListener(
             SubscriptionDetailDialogFragment.RESULT_KEY,
             this,
-            FragmentResultListener { _, _ ->
-                loadFromDb()
-            }
+            FragmentResultListener { _, _ -> loadFromDb() }
         )
 
         loadFromDb()
@@ -57,8 +72,31 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun loadFromDb() {
-        val list = repo.getUpcomingWithin(7) // 이번 주 결제예정
-        // adapter.submitList가 MutableList를 받는 형태면 여기서 해결됨
-        adapter.submitList(list.toMutableList())
+        val userId = SessionManager.getUserId(this) ?: return
+
+        // ✅ 안전장치: 혹시 repo가 demo로 바뀌어도 매번 로그인 유저로 복구
+        repo.currentUserId = userId
+
+        // 이번 주 결제 예정
+        val upcoming = repo.getUpcomingWithin(7)
+        adapter.submitList(upcoming.toMutableList())
+
+        // 이번 달 구독료(유저 구독 월합)
+        val monthlyTotal = queryMonthlyTotal(userId)
+        totalText.text = "%,d원".format(monthlyTotal)
+    }
+
+    private fun queryMonthlyTotal(userId: String): Int {
+        val db = dbHelper.readableDatabase
+        val sql = """
+            SELECT COALESCE(SUM(standalone_price), 0)
+            FROM t_user_subscription
+            WHERE user_id = ?
+              AND (status IS NULL OR status != 'CANCELLED')
+        """.trimIndent()
+
+        db.rawQuery(sql, arrayOf(userId)).use { c ->
+            return if (c.moveToFirst()) c.getInt(0) else 0
+        }
     }
 }
